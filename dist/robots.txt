@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avora-energy.vercel.app/sitemap.xml
