@@ -202,7 +202,7 @@ export function projectCard(lang, p, delay = 0) {
 
 export function newsCard(lang, n, delay = 0) {
   const d = new Date(n.date);
-  const date = d.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const date = d.toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   return `<a class="card card--media reveal" data-delay="${delay}" href="${pathFor('/news/' + n.slug, lang)}">
     <span class="card__media"><img src="${img(n.image)}" alt="" loading="lazy" width="800" height="500"></span>
     <span class="card__body">

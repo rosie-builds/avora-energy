@@ -2,7 +2,7 @@
 import { ui, L, news, roles, reports, offices } from './data.mjs';
 import { t, esc, img, arrow, page, phero, sectionHead, newsCard, ctaBand, statusBadge } from './ui.mjs';
 const P = (href, lang) => (lang === 'ar' ? (href === '/' ? '/ar/' : '/ar' + href) : href);
-const fmtDate = (d, lang) => new Date(d).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtDate = (d, lang) => new Date(d).toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export function hse(lang) {
   const body = `

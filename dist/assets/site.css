@@ -592,3 +592,18 @@ html[dir="rtl"] .phero__stats b,
 html[dir="rtl"] .chart__readout b,
 html[dir="rtl"] .chart__bar b,
 html[dir="rtl"] td.mono{unicode-bidi:isolate;direction:ltr}
+
+/* ---------- RTL: Latin digits and bidi isolation everywhere numbers appear ---------- */
+html[dir="rtl"] .mono,
+html[dir="rtl"] .hero__meta b,
+html[dir="rtl"] .stat b,
+html[dir="rtl"] .phero__stats b,
+html[dir="rtl"] .chart__readout b,
+html[dir="rtl"] .chart__bar b,
+html[dir="rtl"] .card__num,
+html[dir="rtl"] .timeline__year,
+html[dir="rtl"] .badge,
+html[dir="rtl"] td.mono,
+html[dir="rtl"] .card__meta,
+html[dir="rtl"] time{unicode-bidi:isolate;direction:ltr}
+html[dir="rtl"] .card__meta,html[dir="rtl"] time{direction:rtl}
