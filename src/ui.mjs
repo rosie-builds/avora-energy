@@ -130,10 +130,10 @@ export function page({ lang, href, title, description, active, body, og = 'hero-
     var cur=document.documentElement.lang;
     if(p&&p!==cur&&!sessionStorage.getItem('avora-lang-jump')){
       sessionStorage.setItem('avora-lang-jump','1');
-      var path=location.pathname.replace(/\/$/,'')||'/';
+      var path=location.pathname; if(path.length>1&&path.charAt(path.length-1)==='/'){path=path.slice(0,-1);} if(!path){path='/';}
       var target;
       if(p==='ar'){target=(path==='/'?'/ar':('/ar'+path));}
-      else{target=path.replace(/^\/ar/,'')||'/';}
+      else{target=path.indexOf('/ar')===0?path.slice(3):path; if(!target){target='/';}}
       if(target!==path){location.replace(target+location.search+location.hash);}
     }
   }catch(e){}})();
