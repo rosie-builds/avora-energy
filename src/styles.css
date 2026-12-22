@@ -541,3 +541,26 @@ html[dir="rtl"] .kicker::before{order:2}
 html[dir="rtl"] .nav__caret{transform:scaleX(-1)}
 html[dir="rtl"] .acc__btn i::before{transform:rotate(45deg) scaleX(-1) translate(-1px,-1px)}
 html[dir="rtl"] .acc.is-open .acc__btn i::before{transform:rotate(-135deg) scaleX(-1) translate(-1px,-1px)}
+
+/* ---------- header over dark hero imagery ---------- */
+.header:not(.is-stuck):not(.is-solid) .nav__link,
+.header:not(.is-stuck):not(.is-solid) .brand__name,
+.header:not(.is-stuck):not(.is-solid) .brand__sub,
+.header:not(.is-stuck):not(.is-solid) .langtoggle,
+.header:not(.is-stuck):not(.is-solid) .iconbtn{color:#fff}
+.header:not(.is-stuck):not(.is-solid) .brand__mark{color:#fff}
+.header:not(.is-stuck):not(.is-solid) .langtoggle,
+.header:not(.is-stuck):not(.is-solid) .iconbtn{border-color:rgba(255,255,255,.32)}
+.header:not(.is-stuck):not(.is-solid) .nav__link:hover{background:rgba(255,255,255,.12);color:#fff}
+.header:not(.is-stuck):not(.is-solid) .nav__link[aria-current="page"]{color:#fff}
+.header:not(.is-stuck):not(.is-solid) .btn--primary{--btn-bg:#fff;--btn-fg:#081715}
+.header.is-stuck{box-shadow:0 10px 30px -24px rgba(0,0,0,.6)}
+
+/* ---------- bidi isolation for numbers and units ---------- */
+html[dir="rtl"] .mono,
+html[dir="rtl"] .hero__meta b,
+html[dir="rtl"] .stat b,
+html[dir="rtl"] .phero__stats b,
+html[dir="rtl"] .chart__readout b,
+html[dir="rtl"] .chart__bar b,
+html[dir="rtl"] td.mono{unicode-bidi:isolate;direction:ltr}

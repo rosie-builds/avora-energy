@@ -153,4 +153,18 @@ for (const [file, title, intro] of pdfSpecs) {
   fs.writeFileSync(path.join(OUT, 'reports', file), makePdf(title, intro, bodySections));
 }
 
+/* cache-bust asset links with a content hash */
+import crypto from 'node:crypto';
+const cssHash = crypto.createHash('sha1').update(fs.readFileSync(path.join(OUT, 'assets/site.css'))).digest('hex').slice(0, 8);
+const jsHash = crypto.createHash('sha1').update(fs.readFileSync(path.join(OUT, 'assets/app.js'))).digest('hex').slice(0, 8);
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+  const full = path.join(dir, e.name);
+  if (e.isDirectory()) return walk(full);
+  if (!e.name.endsWith('.html')) return;
+  let html = fs.readFileSync(full, 'utf8');
+  html = html.replace('/assets/site.css', '/assets/site.css?v=' + cssHash).replace('/assets/app.js', '/assets/app.js?v=' + jsHash);
+  fs.writeFileSync(full, html);
+});
+walk(OUT);
+
 console.log(`rendered ${count} pages`);
